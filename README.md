@@ -13,7 +13,7 @@ The website, design system and brand kit for Tradefront, websites for small busi
 ## Before it goes live
 
 1. Add your WhatsApp number in `config.js`, with the country code and no plus sign. Until then, the message buttons only show a preview. The number will be public.
-2. When you have a domain, put the full address in front of `brand/social/link-preview.png` in `index.html`. WhatsApp and LinkedIn need the full address to show the picture.
+2. When you buy a domain, change `usetradefront.vercel.app` to it in `index.html`, so shared links show the picture.
 
 ## See it on your computer
 
@@ -21,9 +21,9 @@ The website, design system and brand kit for Tradefront, websites for small busi
 npx serve .
 ```
 
-## Put it online
+## Online
 
-Import this repo at [vercel.com/new](https://vercel.com/new). Leave the framework as "Other" and the build command empty.
+Live at https://usetradefront.vercel.app. Every push to `main` updates it.
 
 ## Credits
 
