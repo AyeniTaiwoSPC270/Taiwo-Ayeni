@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Pot Catering, party food in Lagos (sample site)</title>
+<meta name="description" content="Sample website for a Lagos caterer: choose your guests and dishes, see the coolers and the estimate, then order on WhatsApp.">
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../../engine/scrollcraft.css">
+<style>
+:root{--sc-canvas:#fff;--sc-surface:#fff1ec;--sc-ink:#2a0d06;--sc-ink-soft:#6b4238;--sc-accent:#d5351a;--sc-accent-ink:#fff;--sc-font-display:"Gabarito Variable",system-ui,sans-serif;--sc-font-text:"Gabarito Variable",system-ui,sans-serif}
+body{background:#fff;font-size:18px;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:.95;margin:0;text-wrap:balance}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
+.note{background:#2a0d06;color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+.hero [data-sc-stage]{background:#fff;overflow:hidden}
+.top{position:absolute;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,64px);font-weight:700}.top b{font-size:23px;letter-spacing:-.03em}
+.hero h1{position:absolute;z-index:5;left:0;right:0;text-align:center;top:clamp(80px,12vh,130px);font-size:clamp(3.2rem,9.6vw,8.8rem)}
+.hero .sub{position:absolute;z-index:5;left:0;right:0;top:calc(clamp(80px,12vh,130px) + clamp(3.2rem,9.6vw,8.8rem)*1.12);text-align:center;font-size:clamp(18px,1.7vw,23px);color:var(--sc-ink-soft);padding-inline:20px;margin:0}
+.pot{position:absolute;left:50%;top:clamp(290px,42vh,420px);width:min(980px,132vw);aspect-ratio:1;translate:-50% 0;scale:calc(.94 + var(--sc-p,0)*.12)}
+.pot canvas{position:absolute;inset:0;width:100%;height:100%}
+#lid{transform:translate(calc(30% + var(--sc-p,0)*66%),calc(-6% - var(--sc-p,0)*9%)) rotate(calc(14deg + var(--sc-p,0)*30deg))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:14px;background:var(--sc-accent);color:#fff;text-decoration:none;font-weight:700;font-size:18px;transition:transform .15s}.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{background:#b32a13}}
+.calc{background:var(--sc-accent);color:#fff;padding-block:clamp(64px,9vw,130px);position:relative;z-index:2}
+.calc h2{font-size:clamp(2.6rem,6.4vw,5.6rem);max-width:14ch}
+.g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);margin-top:48px;align-items:start}.g>*{min-width:0}
+.n{font-size:clamp(5rem,14vw,11rem);font-weight:800;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums;display:block;margin:0 0 26px}
+.n small{font-size:.16em;letter-spacing:-.01em;font-weight:600;margin-left:.4em}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:#fff}input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:#fff}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:44px;height:44px;margin-top:-16px;border-radius:50%;background:#ffc93c;border:5px solid #2a0d06}input[type=range]::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:#ffc93c;border:5px solid #2a0d06}
+.dish{display:grid;gap:10px;margin-top:34px}.dish label{display:flex;gap:14px;align-items:center;min-height:52px;font-size:20px;font-weight:600;border-top:1px solid #ffffff59;cursor:pointer}.dish input{width:26px;height:26px;accent-color:#2a0d06;margin:0;flex:none}.dish small{margin-left:auto;font-size:16px;font-weight:500}
+.bill{background:#fff;color:var(--sc-ink);border-radius:22px;padding:clamp(24px,3vw,38px)}.bill h3{font-size:28px;margin-bottom:18px}.bill ul{list-style:none;margin:0 0 20px;padding:0}.bill li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid #2a0d0620}.bill li b{text-align:right}.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:19px}.tot output{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.04em}.bill .btn{width:100%;margin-top:22px}.bill p{font-size:15px;color:var(--sc-ink-soft);margin:14px 0 0}
+.day{padding-block:clamp(70px,10vw,150px)}.day h2{font-size:clamp(2.4rem,5vw,4.4rem)}
+.day ol{list-style:none;padding:0;margin:46px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:6px solid var(--sc-accent)}
+.day li{padding:22px 22px 0 0}.day li b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+footer{background:#2a0d06;color:#fff;padding:60px 0}footer .w{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:center}footer strong{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em}
+@media(max-width:760px){.g{grid-template-columns:1fr}.day ol{grid-template-columns:1fr;border-top:0;border-left:6px solid var(--sc-accent)}.day li{padding:0 0 26px 20px}.note{font-size:13px}.hero h1{font-size:clamp(3.1rem,15.5vw,4.6rem);padding-inline:14px;top:92px}.hero .sub{top:calc(92px + clamp(3.1rem,15.5vw,4.6rem)*2.05)}.pot{top:46vh}}
+@media(prefers-reduced-motion:reduce){#lid{transform:translate(62%,-10%) rotate(20deg)}}
+</style></head><body>
+<div class="note">Sample site by Taiwo Ayeni. Big Pot is not a real caterer, and the prices are examples.</div>
+<main><section class="hero" data-sc-act="pin" data-sc-span="1.9"><div data-sc-stage>
+<div class="top"><b>Big Pot</b><a class="btn" style="min-height:46px;padding:0 20px;font-size:16px" href="#contact">Get a quote</a></div>
+<h1>Food for 20. Or 400.</h1><p class="sub">Party jollof and everything beside it, cooked in Surulere.</p>
+<div class="pot"><canvas id="rice" width="1200" height="1200" role="img" aria-label="A big pot of jollof rice with plantain and pepper"></canvas><canvas id="lid" width="1200" height="1200" aria-hidden="true"></canvas></div></div></section>
+<section class="calc" id="contact"><div class="w"><h2>How many mouths are we feeding?</h2><div class="g"><div>
+<output class="n" id="n" for="r">120</output><label for="r" style="font-weight:600">Slide to your number of guests</label><input id="r" type="range" min="20" max="400" step="10" value="120"><div class="dish" id="d"></div></div>
+<div class="bill"><h3>What we would bring</h3><ul id="b"></ul><div class="tot"><span>Estimate</span><output id="t"></output></div><a class="btn" id="go" href="#contact">Send on WhatsApp</a><p>Delivery and servers are quoted separately, after we know the venue.</p></div></div></div></section>
+<section class="day"><div class="w"><h2 data-sc-in>On the day of your party</h2><ol data-sc-in data-sc-stagger="70"><li><b>4am</b>Rice goes on the fire. Nothing is cooked the night before.</li><li><b>9am</b>Coolers are packed and you get a photo on WhatsApp.</li><li><b>2 hours before</b>We arrive, set up and keep it hot.</li><li><b>After</b>We pack what is left into takeaway bowls for you.</li></ol></div></section></main>
+<footer><div class="w"><strong>Tell us the date. We will bring the pot.</strong><a class="btn" href="#contact">Get a quote</a></div></footer>
+<script src="../../config.js"></script><script src="../../engine/scrollcraft.js"></script><script>{
+let q=7;const R=()=>(q=(q*16807)%2147483647)/2147483647,TA=Math.PI*2;
+{const c=document.getElementById("rice").getContext("2d"),C=600;const disc=(r,f)=>{c.fillStyle=f;c.beginPath();c.arc(C,C,r,0,TA);c.fill()};
+ for(const a of[Math.PI*.04,Math.PI*1.04]){c.save();c.translate(C,C);c.rotate(a);c.lineWidth=34;c.strokeStyle="#2b2b2e";c.lineCap="round";c.beginPath();c.moveTo(520,-90);c.quadraticCurveTo(640,0,520,90);c.stroke();c.restore()}
+ let g=c.createLinearGradient(100,100,1100,1100);g.addColorStop(0,"#e9ebee");g.addColorStop(.45,"#8b9097");g.addColorStop(.6,"#d6d9de");g.addColorStop(1,"#5b6067");disc(552,g);disc(520,"#3a3d42");g=c.createRadialGradient(C,C,60,C,C,512);g.addColorStop(0,"#e2571b");g.addColorStop(.8,"#c93c12");g.addColorStop(1,"#7c1d08");disc(508,g);
+ const cols=["#f07a2b","#e8641f","#f59443","#d94f17","#f3883a","#c9410f"];
+ for(let i=0;i<9000;i++){const r=Math.sqrt(R())*496,a=R()*TA,x=C+r*Math.cos(a),y=C+r*Math.sin(a);c.save();c.translate(x,y);c.rotate(R()*TA);c.fillStyle="#7a1f0866";c.beginPath();c.ellipse(1.5,2.5,11,3.8,0,0,TA);c.fill();c.fillStyle=cols[R()*6|0];c.beginPath();c.ellipse(0,0,10.5,3.5,0,0,TA);c.fill();c.fillStyle="#ffd9a855";c.beginPath();c.ellipse(-2,-1,5,1,0,0,TA);c.fill();c.restore()}
+ const put=(x,y,r,f)=>{c.save();c.translate(x,y);c.rotate(r);c.shadowColor="#5a140699";c.shadowBlur=14;c.shadowOffsetY=8;f();c.restore()};
+ const plan=(x,y,r)=>put(x,y,r,()=>{let g=c.createLinearGradient(0,-34,0,34);g.addColorStop(0,"#ffd45c");g.addColorStop(1,"#e79a1c");c.fillStyle="#a4540c";c.beginPath();c.ellipse(0,0,66,40,0,0,TA);c.fill();c.shadowColor="transparent";c.fillStyle=g;c.beginPath();c.ellipse(0,-2,59,34,0,0,TA);c.fill();c.fillStyle="#b8650f88";for(let i=0;i<9;i++){c.beginPath();c.ellipse((R()-.5)*78,(R()-.5)*38,4+R()*8,2+R()*4,R()*3,0,TA);c.fill()}});
+ [[470,330,.4],[560,290,-.2],[655,320,.7],[745,390,1.1],[400,410,-.7]].forEach(a=>plan(...a));
+ const leaf=(x,y,r)=>put(x,y,r,()=>{c.fillStyle="#5c6b1e";c.beginPath();c.moveTo(-74,0);c.quadraticCurveTo(0,-42,74,0);c.quadraticCurveTo(0,42,-74,0);c.fill();c.shadowColor="transparent";c.strokeStyle="#a9b45a";c.lineWidth=2.5;c.beginPath();c.moveTo(-70,0);c.lineTo(70,0);for(let i=-3;i<4;i++){c.moveTo(i*16,0);c.lineTo(i*16+16,-13);c.moveTo(i*16,0);c.lineTo(i*16+16,13)}c.stroke()});leaf(810,560,1.2);leaf(330,560,-.9);leaf(690,470,.3);
+ for(let i=0;i<13;i++){const a=R()*TA,r=120+R()*330;put(C+r*Math.cos(a),C+r*Math.sin(a),R()*TA,()=>{c.lineWidth=11;c.lineCap="round";c.strokeStyle=i%3?"#d6190f":"#2f8a3a";c.beginPath();c.arc(0,0,26,.4,2.7);c.stroke()})}}
+{const c=document.getElementById("lid").getContext("2d");let g=c.createLinearGradient(150,150,1050,1050);["#f4f5f7","#a9aeb5","#eceef1","#83888f","#c9cdd3"].forEach((x,i)=>g.addColorStop(i/4,x));c.shadowColor="#2a0d0666";c.shadowBlur=30;c.shadowOffsetY=14;c.fillStyle=g;c.beginPath();c.arc(600,600,540,0,TA);c.fill();c.shadowColor="transparent";c.strokeStyle="#6b7077";c.lineWidth=5;c.stroke();for(const r of[500,330,320]){c.strokeStyle=r===320?"#ffffffaa":"#6b707766";c.lineWidth=4;c.beginPath();c.arc(600,600,r,0,TA);c.stroke()}c.shadowColor="#0006";c.shadowBlur=26;c.shadowOffsetY=12;c.fillStyle="#26272a";c.beginPath();c.arc(600,600,92,0,TA);c.fill();c.shadowColor="transparent";c.fillStyle="#4b4d52";c.beginPath();c.arc(588,586,60,0,TA);c.fill()}
+const M=[["Party jollof",1500,40,"cooler","coolers",1],["Fried rice",1600,40,"cooler","coolers",0],["Peppered chicken",2200,50,"tray","trays",1],["Fried plantain",500,60,"tray","trays",1],["Moi moi",700,50,"tray","trays",0],["Small chops",1200,50,"tray","trays",0]],n=x=>"₦"+x.toLocaleString("en-NG"),$=i=>document.getElementById(i);
+$("d").innerHTML=M.map((m,i)=>`<label><input type="checkbox" id="m${i}" ${m[5]?"checked":""}>${m[0]}<small>${n(m[1])} each</small></label>`).join("");
+const go=()=>{const g=+$("r").value,s=M.filter((m,i)=>$("m"+i).checked);$("n").innerHTML=g+"<small>guests</small>";$("b").innerHTML=s.length?s.map(m=>{const k=Math.ceil(g/m[2]);return`<li>${m[0]}<b>${k} ${k>1?m[4]:m[3]}</b></li>`}).join(""):"<li>Tick at least one dish</li>";$("t").textContent=n(s.reduce((a,m)=>a+m[1]*g,0));wa($("go"),`Hello Big Pot, I need food for ${g} guests: ${s.map(m=>m[0]).join(", ")||"not sure yet"}. My date is `)};
+$("r").oninput=go;$("d").onchange=go;go();
+}ScrollCraft.mount(document.body)</script></body></html>
