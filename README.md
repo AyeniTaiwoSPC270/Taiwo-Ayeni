@@ -1,6 +1,6 @@
-# Taiwo Ayeni
+# Tradefront
 
-The website, design system and brand kit for Taiwo Ayeni, websites for Lagos businesses.
+The website, design system and brand kit for Tradefront, websites for Lagos businesses. Built and run by Taiwo Ayeni.
 
 | Folder | What is in it |
 |---|---|

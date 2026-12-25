@@ -1,8 +1,8 @@
-# Brand kit
+# Tradefront brand kit
 
 ## The logo
 
-A shop awning whose middle stripe runs down to the ground, so it is also a T for Taiwo.
+A shop awning whose middle stripe runs down to the ground, so it is also a T for Tradefront.
 
 | File | Use it for |
 |---|---|
@@ -10,7 +10,7 @@ A shop awning whose middle stripe runs down to the ground, so it is also a T for
 | `logo/logo-white` | On orange, dark or photo backgrounds |
 | `logo/logo-ink` | One-colour printing, stamps and receipts |
 | `logo/logo-stacked-*` | Narrow spaces |
-| `logo/mark-*` | The awning alone, when your name is already nearby |
+| `logo/mark-*` | The awning alone, when the name is already nearby |
 
 Every logo comes as SVG (sharp at any size) and PNG (clear background).
 

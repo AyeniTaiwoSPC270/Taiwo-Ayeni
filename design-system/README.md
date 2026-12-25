@@ -1,8 +1,8 @@
-White does most of the work, and orange does the talking. Each screen has one big orange shape, one clear thing to do, and a real picture of something Taiwo built.
+White does most of the work, and orange does the talking. Each screen has one big orange shape, one clear thing to do, and a real project to look at.
 
 ## Voice
 
-- Write as "I", because the business is one person. Speak to the shop owner as "you".
+- The business is Tradefront. Taiwo is the person behind it, so write as "I". Speak to the shop owner as "you".
 - Use short, plain sentences: "Your prices, your location and a WhatsApp button in one link."
 - Use sentence case everywhere, buttons included. No exclamation marks and no emoji.
 - The main button always says "Message me". Don't swap it for "Get in touch" or "Contact".
