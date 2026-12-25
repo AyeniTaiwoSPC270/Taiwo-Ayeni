@@ -5,10 +5,11 @@ window.SITE = {
 };
 /* Any element with data-wa="message" becomes a WhatsApp button. */
 window.wa = (el, text) => {
-  const n = window.SITE.whatsapp;
+  /* The demo businesses are invented, so their buttons never message a real number. */
+  const demo = location.pathname.includes("/demos/"), n = demo ? "" : window.SITE.whatsapp;
   if (n) { el.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(text); el.target = "_blank"; el.rel = "noopener"; return; }
   el.href = "#contact";
-  el.onclick = e => { e.preventDefault(); say("Preview: this opens WhatsApp once the number is added. Message: “" + text + "”"); };
+  el.onclick = e => { e.preventDefault(); say(demo ? "This is a demo. On a real site, this opens WhatsApp with: “" + text + "”" : "WhatsApp is being set up. Please check back soon."); };
 };
 window.say = msg => {
   let t = document.getElementById("say");
