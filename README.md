@@ -12,7 +12,7 @@ The website, design system and brand kit for Tradefront, websites for small busi
 
 ## Before it goes live
 
-1. Add your WhatsApp number in `config.js`, with the country code and no plus sign. Until then, the message buttons only show a preview. The number will be public.
+1. The WhatsApp number clients message is set in `config.js`. It is public on the site and in this repo.
 2. When you buy a domain, change `usetradefront.vercel.app` to it in `index.html`, so shared links show the picture.
 
 ## See it on your computer

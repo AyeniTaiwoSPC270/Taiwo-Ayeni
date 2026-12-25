@@ -1,6 +1,6 @@
 /* Taiwo: change these once and every page picks them up. */
 window.SITE = {
-  whatsapp: "",   // your number with country code and no plus sign, for example 2348012345678
+  whatsapp: "2348029061967",   // your number with country code and no plus sign, for example 2348012345678
   github: "https://github.com/AyeniTaiwoSPC270"
 };
 /* Any element with data-wa="message" becomes a WhatsApp button. */
