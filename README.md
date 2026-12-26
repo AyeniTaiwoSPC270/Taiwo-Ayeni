@@ -13,7 +13,7 @@ The website, design system and brand kit for Tradefront, websites for small busi
 ## Before it goes live
 
 1. The WhatsApp number clients message is set in `config.js`. It is public on the site and in this repo.
-2. When you buy a domain, change `usetradefront.vercel.app` to it in `index.html`, so shared links show the picture.
+2. When you buy a domain, change `usetradefront.pages.dev` to it in `index.html`, so shared links show the picture.
 
 ## See it on your computer
 
@@ -23,7 +23,7 @@ npx serve .
 
 ## Online
 
-Live at https://usetradefront.vercel.app. Every push to `main` updates it.
+Live at https://usetradefront.pages.dev. Every push to `main` updates it.
 
 ## Credits
 
