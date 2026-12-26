@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="ta/fonts/fonts.css"><link rel="stylesheet" href="base.css"><style>#fin{position:absolute;z-index:9;left:0;top:0;width:120px;height:120px;border-radius:50%;background:#1a1412cc;border:7px solid #fff;visibility:hidden}.tag{position:absolute;z-index:8;left:50%;translate:-50% 0;top:1560px;font-size:32px;font-weight:600;background:#1a1412;color:#fff;padding:16px 28px 18px;border-radius:99px;white-space:nowrap}.ln{z-index:7}#end{z-index:10}#end .t{top:560px;font-size:104px;font-weight:700;letter-spacing:-.045em;line-height:1.04}#end .lg{top:960px;height:96px}#end .u{top:1130px}#msg{position:absolute;z-index:6;left:70px;width:940px;top:640px;border-radius:56px 56px 14px 56px;padding:56px 60px 60px;font-size:60px;font-weight:600;letter-spacing:-.025em;line-height:1.32;visibility:hidden;transform-origin:100% 100%}#stage{position:absolute;inset:0}#pot{position:absolute;left:0;top:0;width:1500px;height:1500px;transform-origin:50% 50%}#pot canvas{position:absolute;inset:0;width:100%;height:100%}#msg{background:#ffe1d2}</style><body>
+<div id="stage"></div><div id="pot"></div>
+<div class="ln" id="l0" style="top:270px;font-size:116px;color:#1a1412">Caterers, stop<br>typing quotes</div>
+<div class="ln" id="l1" style="top:250px;color:#fff">They slide the guests</div><div class="ln" id="l2" style="top:250px;color:#fff">They pick the food</div><div class="ln" id="l3" style="top:270px;color:#fff;font-size:104px">They see the price</div><div class="ln" id="l4" style="top:360px;font-size:112px">You get the order</div>
+<div id="msg"></div><div class="tag" id="tag">Demo site. Big Pot is not a real business.</div><div id="fin"></div><div id="end"><div class="t">Want this for your business?</div><img class="lg" src="ta/brand/logo/logo-white.svg"><div class="u">usetradefront.pages.dev</div><div class="d">Big Pot is a demo made by Tradefront.</div></div>
+<script type="module">import{cl,lerp,P,out,inn,io,back,key,$,css,line,site,finger,endcard}from"./lib.js";await document.fonts.load('700 60px "Manrope Variable"');
+const hid=".hero,.day,footer{display:none!important}.calc{padding-top:0!important}";const A=await site("ta/demos/caterer/index.html",hid),B=await site("ta/demos/caterer/index.html",hid+".calc{background:#d5351a}");
+for(const id of["rice","lid"]){const o=A.d.getElementById(id),c=document.createElement("canvas");c.width=c.height=1200;c.getContext("2d").drawImage(o,0,0);c.id="k"+id;$("pot").append(c)}
+const set=(d,g,m)=>{const r=d.getElementById("r");r.value=g;m.forEach((v,i)=>d.getElementById("m"+i).checked=v);r.oninput()};
+set(A.d,120,[1,0,1,1,0,0]);const rs=A.rect("#r"),rn=A.rect("#n"),rd=A.rect("#d"),rb=B.rect(".bill");
+window.dur=17.6;const bill=()=>{const R=B.rect(".bill"),G=B.rect("#go"),h=G.y+G.h+13-R.y-4,k=Math.min(1012/(R.w-4),1090/h);return[R,k,h*k,540-(R.w-4)*k/2]};const K=2.622,LK=2.48;window.info={rs,rn,rd,rb};
+const gAt=t=>Math.round(key(t,[[2.75,60],[3.85,180,1.0],[4.4,180],[5.5,300,1.0]],io)/10)*10;
+window.seek=t=>{
+ const g=t<2.2?60:gAt(t),m=[1,0,1,1,t>=6.6?1:0,t>=7.45?1:0];set(A.d,g,m);set(B.d,g,m);
+ $("stage").style.background=t<2.2?"#fff":t<10.45?"#d5351a":"#fff";
+ // pot
+ const po=t<2.199;css($("pot"),{visibility:po?"visible":"hidden"});if(po){const z=1.0+out(P(t,0,1.6))*.12+inn(P(t,1.75,.45))*2.4;$("pot").style.transform=`translate(-210px,${640-inn(P(t,1.75,.45))*300}px) scale(${z})`;const l=io(P(t,.12,.95));$("klid").style.transform=`translate(${8+l*86}%,${-3+l*14}%) rotate(${10+l*60}deg)`}
+ line($("l0"),t,-1,1.85);
+ // slider on top, bill underneath, same numbers
+ const s1=t>=2.2&&t<5.95,s2=t>=5.95&&t<8.35,s3=t>=8.35&&t<10.45;
+ const up=out(P(t,2.2,.4)),kk=1.0;
+ if(s1)A.show(1,[0,440,1080,560],0,rn.y-14,K);else if(s2)A.show(1,[30,390,1020,rd.h*LK],10,rd.y+1,LK);else A.show(0);
+ const bump=[2.75,3.9,4.4,5.5].reduce((a,x)=>a,0);
+ if(s1){const p=back(P(t,2.55,.35),1.2);B.show(1,[34,1040+(1-p)*700,1012,480,52],rb.x+2,rb.y+58,1012/(rb.w-4))}
+ else if(s2){const p=out(P(t,5.95,.3));const o=B.rect(".tot"),k=1012/(rb.w-4);const pu=1+.05*(Math.max(0,1-Math.abs(t-6.72)/.14)+Math.max(0,1-Math.abs(t-7.57)/.14));B.show(1,[34,1345,1012,175,52],rb.x+2,o.y+o.h/2-175/2/k,k);B.c.style.transform=`scale(${pu})`}
+ else if(s3){const p=back(P(t,8.35,.4),1.3),h=Math.min(rb.h+40,560)*1012/(rb.w-4);B.c.style.transform="none";const[R,kk,H,x0]=bill();B.show(1,[x0,440+(1-p)*160,(R.w-4)*kk,H,52],R.x+2,R.y+4,kk)}else B.show(0);
+ line($("l1"),t,2.3,5.95);line($("l2"),t,6.0,8.35);line($("l3"),t,8.45,10.45);
+ // finger
+ const thumb=v=>rs.x+22+(rs.w-44)*(v-20)/380;
+ if(s1){const gx=key(t,[[2.75,60],[3.85,180,1.0],[4.4,180],[5.5,300,1.0]],io);const X=thumb(gx)*K,Y=440+(rs.y+rs.h/2-rn.y+14)*K;const d=P(t,2.6,.15)*(1-P(t,5.55,.2));finger($("fin"),X,Y+50+(1-out(P(t,2.4,.3)))*300,d,t>2.4)}
+ else if(s2){const lab=i=>{const r=A.rect(A.d.querySelectorAll(".dish label")[i]);return 390+(r.y+r.h/2-rd.y-1)*LK};const y=key(t,[[5.95,1300],[6.5,lab(4),.4],[6.9,lab(4)],[7.35,lab(5),.35],[8.4,lab(5)]]);const d=Math.max(0,1-Math.abs(t-6.6)/.13,1-Math.abs(t-7.45)/.13);finger($("fin"),key(t,[[5.95,700],[6.5,(rs.x+4)*LK+30,.4]]),y+20,d,1)}
+ else if(s3){const R=B.rect("#go"),[Q,k]=bill();const Y=440+(R.y+R.h/2-Q.y-4)*k;const d=Math.max(0,1-Math.abs(t-10.1)/.15);finger($("fin"),key(t,[[9.2,900],[9.95,620,.6]]),key(t,[[9.2,1700],[9.95,Y+20,.6]]),d,t>9.2)}else finger($("fin"),0,0,0,0);
+ // the message
+ const mo=t>=10.45&&t<14.4;$("msg").style.visibility=mo?"visible":"hidden";if(mo){const p=back(P(t,10.6,.35),1.5);$("msg").style.transform=`scale(${Math.max(p,.001)})`;const txt="Hello Big Pot, I need food for 300 guests: Party jollof, Peppered chicken, Fried plantain, Moi moi, Small chops. My date is ",ty="16 January";const n=Math.floor(cl((t-11.9)/.7)*ty.length);$("msg").innerHTML=txt+`<b style="color:#c93900;font-weight:700">${ty.slice(0,n)}</b><span style="opacity:${t<13&&Math.floor(t*4)%2?0:t<13?1:0}">|</span>`}
+ line($("l4"),t,10.5,14.2);
+ $("tag").style.visibility=t>=2.2&&t<14.0?"visible":"hidden";endcard(t,14.0)
+};seek(0);window.ok=1</script>

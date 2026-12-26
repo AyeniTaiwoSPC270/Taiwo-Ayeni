@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="ta/fonts/fonts.css"><link rel="stylesheet" href="base.css"><style>#fin{position:absolute;z-index:9;left:0;top:0;width:120px;height:120px;border-radius:50%;background:#1a1412cc;border:7px solid #fff;visibility:hidden}.tag{position:absolute;z-index:8;left:50%;translate:-50% 0;top:1560px;font-size:32px;font-weight:600;background:#1a1412;color:#fff;padding:16px 28px 18px;border-radius:99px;white-space:nowrap}.ln{z-index:7}#end{z-index:10}#end .t{top:560px;font-size:104px;font-weight:700;letter-spacing:-.045em;line-height:1.04}#end .lg{top:960px;height:96px}#end .u{top:1130px}#msg{position:absolute;z-index:6;left:70px;width:940px;top:640px;border-radius:56px 56px 14px 56px;padding:56px 60px 60px;font-size:60px;font-weight:600;letter-spacing:-.025em;line-height:1.32;visibility:hidden;transform-origin:100% 100%}#stage{position:absolute;inset:0;background:#ffd21f}#msg{background:#15171b;color:#fff;top:700px}#car{position:absolute;left:0;top:0;width:1080px;transform-origin:0 0}
+#car svg{width:1080px;display:block;overflow:visible}#car path,#car circle,#car line,#car rect{fill:none;stroke:#15171b;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}#car .body{fill:#fff}#car .glass{fill:#cfe9f5}#car .tyre{fill:#15171b}#car .rim{fill:#fff}#car .part{opacity:0}#car .part *{stroke:#d9261c;stroke-width:6}#car .part .f{fill:#d9261c}#car .part.on{opacity:1}
+.sy{position:absolute;left:60px;right:60px;text-align:center;font:800 168px/.88 "Barlow Condensed",sans-serif;letter-spacing:-.01em;color:#15171b}</style><body>
+<div id="stage"></div><div id="car"></div><div class="bub" id="b0" style="left:60px;top:330px;background:#15171b;color:#fff;font-size:80px;border-radius:62px 62px 62px 14px;white-space:normal;width:800px;line-height:1.1">My car is making a noise</div><div class="sy" id="sy" style="top:270px"></div>
+<div class="ln" id="l1" style="top:270px;font-size:104px">Your website<br>answers first</div><div class="ln" id="l2" style="top:250px;color:#fff;font-size:104px">Shows the prices</div><div class="ln" id="l3" style="top:340px;font-size:104px">Then they<br>message you</div>
+<div id="msg"></div><div class="tag" id="tag">Demo site. Boltwise Autos is not a real business.</div><div id="fin"></div><div id="end"><div class="t">Want this for your business?</div><img class="lg" src="ta/brand/logo/logo-white.svg"><div class="u">usetradefront.pages.dev</div><div class="d">Boltwise Autos is a demo made by Tradefront.</div></div>
+<script type="module">import{cl,lerp,P,out,inn,io,back,key,$,css,line,site,finger,endcard}from"./lib.js";await document.fonts.load('800 60px "Barlow Condensed"');await document.fonts.load('700 60px "Manrope Variable"');
+const A=await site("ta/demos/mechanic/index.html",".find,footer{display:none!important}");$("car").innerHTML=A.d.getElementById("car").outerHTML.replace('id="car"','');
+const PT=[["Grinding when I brake","brake",210,274],["Shaking at high speed","wheel",708,274],["It will not start","battery",147,217],["Temperature is climbing","cool",110,220],["AC is blowing hot","ac",330,185],["Smoke from the back","exhaust",800,290]];
+const bs=[...A.d.querySelectorAll("#sy button")];const parts=[...$("car").querySelectorAll(".part")];
+window.dur=17;const K=2.622;
+window.seek=t=>{
+ const rapid=t>=2&&t<5,i=rapid?Math.min(5,Math.floor((t-2)/.5)):0;bs[i].click();const R=q=>A.rect(q);
+ parts.forEach(g=>g.classList.toggle("on",g.dataset.p===PT[i][1]&&(t>=2||Math.floor(t*6)%2===0)));
+ const cs=t<6.6;$("car").style.visibility=cs?"visible":"hidden";
+ $("stage").style.background=t<6.6?"#ffd21f":t<9.2?"#fff":t<11.2?"#15171b":"#ffd21f";
+ if(t<2){const j=t<1.7?1:0,sx=Math.sin(t*83)*7*j,sy=Math.sin(t*61+1)*5*j;$("car").style.transform=`translate(${sx+lerp(-130,0,out(P(t,0,.4)))}px,${760+sy}px)`}
+ else if(rapid){const f=(t-2)-i*.5,q=PT[i],k=2.3-out(P(f,0,.5))*.2,X=q[2]*1.2,Y=q[3]*1.2;const e=1-out(P(f,0,.2));$("car").style.transform=`translate(${540-X*k+(i%2?-1:1)*e*420}px,${1140-Y*k}px) scale(${k})`}
+ else if(cs){const p=io(P(t,5,.4));$("car").style.transform=`translate(0px,${lerp(700,440,p)}px)`}
+ {const e=$("b0"),on=t<1.95;e.style.visibility=on?"visible":"hidden";e.style.transform=`rotate(${Math.sin(t*40)*.6*(t<1.7)}deg)`}
+ const so=rapid;$("sy").style.visibility=so?"visible":"hidden";if(so){const f=(t-2)-i*.5;$("sy").textContent=PT[i][0];$("sy").style.transform=`translateY(${(1-out(P(f,0,.16)))*36}px)`}
+ // tap the real button, then the real answer
+ if(t>=5&&t<6.6){const s=R("#sy");const p=out(P(t,5,.35));const up=inn(P(t,6.25,.35));A.show(1,[0,960+(1-p)*900,1080,468],0,s.y-3,K);const d=Math.max(0,1-Math.abs(t-6.0)/.15);const y0=960+(27+6)*K;finger($("fin"),key(t,[[5.3,1000],[5.85,760,.5]]),key(t,[[5.3,1500],[5.85,y0+30,.5]]),d,t>5.3)}
+ else if(t>=6.6&&t<9.2){const s=R("#ans .w");const p=out(P(t,6.6,.4));A.show(1,[0,620+(1-p)*400,1080,900],0,s.y-12,K);finger($("fin"),0,0,0,0)}
+ else if(t>=9.2&&t<11.2){const s=R(".job h2"),u=R("#jobs");const p=out(P(t,9.2,.35));const sc=io(P(t,9.9,1.0))*150;A.show(1,[0,430+(1-p)*300,1080,1070],0,u.y-10+sc,K);finger($("fin"),0,0,0,0)}
+ else{A.show(0);finger($("fin"),0,0,0,0)}
+ {const w=inn(P(t,6.25,.35));}
+ line($("l1"),t,6.65,9.2);line($("l2"),t,9.25,11.2);line($("l3"),t,11.3,13.6);
+ const mo=t>=11.2&&t<13.9;$("msg").style.visibility=mo?"visible":"hidden";if(mo){const p=back(P(t,11.45,.35),1.5);$("msg").style.transform=`scale(${Math.max(p,.001)})`;const ty="Corolla, 2010",n=Math.floor(cl((t-12.2)/.6)*ty.length);$("msg").innerHTML=`Hello Boltwise. My car: “Grinding when I brake”. Model and year: <b style="color:#ffd21f;font-weight:700">${ty.slice(0,n)}</b><span style="opacity:${t<13.2&&Math.floor(t*4)%2?0:t<13.2?1:0}">|</span>`}
+ $("tag").style.visibility=t<13.4?"visible":"hidden";endcard(t,13.4)
+};seek(0);window.ok=1</script>

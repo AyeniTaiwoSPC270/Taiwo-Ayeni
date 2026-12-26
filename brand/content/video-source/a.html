@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="ta/fonts/fonts.css"><link rel="stylesheet" href="base.css">
+<style>#bg{inset:0;background:#fff}#pill{background:#fff;left:50%;top:50%}#c{position:absolute;inset:0;width:1080px;height:1920px}
+#wave{left:0;bottom:0;width:1080px;height:760px;color:#ee4400}.q{visibility:hidden;background:#1a1412;color:#fff}</style>
+<body><div class="ab" id="bg"></div><svg class="ab" id="wave" viewBox="0 0 1080 760" preserveAspectRatio="none"><path fill="currentColor" d="M0 330C180 330 230 150 430 130 640 110 760 0 1080 20V760H0Z"/></svg><canvas id="c"></canvas>
+<div class="ab" id="flood" style="inset:0;background:#ee4400;overflow:hidden"></div><div class="ab" id="pill"></div>
+<div class="ln" id="l0" style="top:300px;color:#fff">Same questions.<br>Every day.</div>
+<div class="ln" id="l1" style="font-size:84px;white-space:nowrap">One link answers them</div>
+<div class="bub q" id="q0">Are you open?</div><div class="bub q" id="q1">How much?</div><div class="bub q" id="q2">Where are you?</div><div class="bub q" id="q3">Can I order?</div>
+<div class="ln" id="l2" style="top:300px">For any small business</div>
+<div id="end"><img class="lg" src="ta/brand/logo/logo-white.svg"><div class="t">Websites for small businesses</div><div class="u">usetradefront.pages.dev</div></div>
+<script type="importmap">{"imports":{"three":"./build/three.module.js","a/":"./jsm/"}}</script>
+<script type="module">
+import*as T from'three';import{RoundedBoxGeometry as RB}from'a/geometries/RoundedBoxGeometry.js';import{cl,lerp,P,out,inn,io,back,spring,key,$,css,line}from'./lib.js';
+await document.fonts.load('800 60px "Manrope Variable"');await document.fonts.ready;
+const r=new T.WebGLRenderer({canvas:$("c"),antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.98;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene();{const s=new T.Scene();s.background=new T.Color('#b9b2ae');for(const[x,y,z,w,h,c,i]of[[0,9,0,14,14,'#fff',1.5],[-9,3,6,6,8,'#fff',1.6],[9,3,4,6,8,'#ffe6d6',1.2]]){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)}S.environment=new T.PMREMGenerator(r).fromScene(s,.012).texture;S.environmentIntensity=.62}
+const cam=new T.OrthographicCamera(-5.4,5.4,9.6,-9.6,.1,80);
+const M=o=>new T.MeshPhysicalMaterial(o),O=M({color:'#ff3a00',roughness:.38,clearcoat:.5}),W=M({color:'#fff',roughness:.45,clearcoat:.3}),D=M({color:'#2a1a14',roughness:.5}),G=M({color:'#ffd9c2',roughness:.12,clearcoat:1}),Y=M({color:'#ffb27d',roughness:.5});
+const grp=(x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);S.add(g);return g};
+const box=(g,w,h,d,x,y,z,m,q=.08)=>{const b=new T.Mesh(new RB(w,h,d,4,Math.min(q,w/2.1,h/2.1,d/2.1)),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;g.add(b);return b};
+const tex=(w,h,f)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.draw=(...a)=>{const x=k.getContext('2d');x.clearRect(0,0,w,h);f(x,...a);t.needsUpdate=true};return t};
+const pan=(g,w,h,x,y,z,t)=>{const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));p.position.set(x,y,z);g.add(p);return p};
+const s1=grp(),s2=grp(),s3=grp();box(s1,7.6,.42,6.6,0,-.21,0,W,.2);box(s2,6.7,.2,5.6,0,.1,0,O,.1);box(s3,5.1,.16,4.1,-.3,.28,-.4,W,.08);
+const body=grp(-.6,.35,-.7);box(body,3.5,2.5,2.4,0,1.25,0,W,.1);box(body,3.75,.22,2.65,0,2.6,0,O,.1);box(body,1.5,.95,.08,-.65,1.4,1.22,G,.04);box(body,1.7,.12,.32,-.65,.85,1.32,O,.05);box(body,.78,1.6,.1,1.05,.81,1.22,O,.05);box(body,.07,.24,.1,1.3,.79,1.3,W,.03);
+const aw=[];for(let i=0;i<7;i++){const g=grp(-2.13+i*.51,2.62,.5);const a=box(g,.52,.09,1.08,0,-.2,.48,i%2?W:O,.04);a.rotation.x=.42;const e=new T.Mesh(new T.CylinderGeometry(.255,.255,.07,24,1,false,0,Math.PI),i%2?W:O);e.rotation.set(-Math.PI/2+Math.PI,0,Math.PI/2);e.position.set(0,-.42,.97);e.castShadow=true;g.add(e);aw.push(g)}
+const sign=grp(-.6,3.5,.5);box(sign,3.4,.84,.16,0,0,0,O,.1);const sT=tex(1360,336,(x,n)=>{x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';let f=190;do{x.font=`800 ${f}px "Manrope Variable"`;f-=6}while(x.measureText(n).width>1210);x.fillText(n,680,178)});pan(sign,3.4,.84,0,0,.09,sT);
+const board=grp(-2.35,.36,2.0);board.rotation.y=.28;box(board,1.75,2.1,.14,0,1.1,0,D,.09);pan(board,1.58,1.92,0,1.1,.08,(()=>{const t=tex(632,768,x=>{x.fillStyle='#fff';x.beginPath();x.roundRect(0,0,632,768,34);x.fill();x.fillStyle='#ee4400';x.font='800 104px "Manrope Variable"';x.fillText('Prices',48,140);x.fillStyle='#1a1412';[['Small','₦2,000'],['Medium','₦3,500'],['Large','₦5,000']].forEach(([a,b],i)=>{const y=290+i*170;x.font='600 66px "Manrope Variable"';x.textAlign='left';x.fillText(a,48,y);x.font='800 70px "Manrope Variable"';x.textAlign='right';x.fillText(b,590,y);x.fillStyle='#1a141222';if(i<2)x.fillRect(48,y+48,540,4);x.fillStyle='#1a1412'})});t.draw();return t})());
+const pin=grp(1.9,3.95,-1.3);{const h=new T.Mesh(new T.SphereGeometry(.58,48,32),O),k=new T.Mesh(new T.ConeGeometry(.49,1.15,48),O),w=new T.Mesh(new T.SphereGeometry(.24,32,24),W);h.position.y=.75;k.rotation.x=Math.PI;k.position.y=0;w.position.set(.32,.87,.36);pin.add(h,k,w);pin.traverse(o=>o.castShadow=true)}
+const ph=grp(2.5,.3,1.85);ph.rotation.y=.12;box(ph,1.5,2.86,.2,0,1.45,0,D,.16);const pT=tex(590,1180,(x,on)=>{x.fillStyle='#fff';x.beginPath();x.roundRect(0,0,590,1180,64);x.fill();x.fillStyle='#ffe1d2';x.beginPath();x.roundRect(36,70,518,400,34);x.fill();x.fillStyle='#ee4400';x.beginPath();x.moveTo(150,250);x.lineTo(440,250);x.lineTo(470,330);x.lineTo(120,330);x.fill();x.fillStyle='#fff';x.fillRect(165,330,260,90);x.fillStyle='#1a1412';x.font='800 62px "Manrope Variable"';x.textAlign='left';x.fillText('Your Shop',40,570);x.fillStyle='#e9e3df';for(const[a,b,w]of[[40,620,470],[40,670,330]]){x.beginPath();x.roundRect(a,b,w,28,14);x.fill()}x.fillStyle=on?'#1a1412':'#ee4400';x.beginPath();x.roundRect(36,780,518,150,75);x.fill();x.fillStyle='#fff';x.font='800 64px "Manrope Variable"';x.textAlign='center';x.fillText(on?'Sent':'Order now',295,877);x.fillStyle='#ffe1d2';x.beginPath();x.roundRect(36,980,518,150,34);x.fill()});pan(ph,1.32,2.64,0,1.45,.111,pT);
+const sun=new T.DirectionalLight('#fff',2.6);sun.position.set(2,12,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});sun.shadow.radius=5;sun.shadow.bias=-.0006;S.add(sun);
+/* flood */
+const F=[["How much?",0],["Where are you?",1],["Are you open?",0],["How much last?",1],["Hello?",0],["Can I order?",1],["Price please",0],["You dey open today?",1],["How much?",0]],FT=[-1,-.5,.18,.5,.8,1.05,1.28,1.48,1.66];
+F.forEach(([x,s])=>{const e=document.createElement("div");e.className="bub";e.textContent=x;e.style.borderRadius=s?"58px 58px 12px 58px":"58px 58px 58px 12px";$("flood").append(e)});const fb=[...$("flood").children],fw=fb.map(e=>e.offsetWidth);
+const NM=["Mama Tee’s Kitchen","Kola Autos","Zee Beauty","Ade Tailors","Sweet Crumbs","Bright Laundry","Your Shop"];let lastN="",lastP=null;
+const Q=[[5,6],[6.5,7.5],[8,9],[9.5,10.5]],tgt=[sign,board,pin,ph],off=[[0,-.6,.5],[0,1.1,0],[0,.7,0],[0,1.4,0]];
+const pop=(g,t,a)=>{const x=t-a;const s=x<=0?0:spring(x,3.4,8);g.visible=s>.01;g.scale.setScalar(Math.max(s,.001))};
+window.dur=18.5;
+window.seek=t=>{
+ // flood
+ const inF=t<3.1;$("flood").style.display=inF?"block":"none";
+ if(inF){let sh=0;for(let i=0;i<9;i++)sh+=out(P(t,FT[i],.2));const suck=inn(P(t,2.3,.45));fb.forEach((e,i)=>{const p=back(P(t,FT[i],.22),1.6);const s=F[i][1];let x=s?1080-70-fw[i]:70,y=1500-(sh-i-1)*168-150;const cx=x+fw[i]/2,cy=y+69,tx=lerp(cx,540,suck),ty=lerp(cy,960,suck),k=p*lerp(1,.1,suck);css(e,{visibility:p>0&&y>430?"visible":"hidden",left:0,top:0,transform:`translate(${tx-fw[i]/2}px,${ty-69}px) rotate(${(s?1:-1)*suck*50}deg) scale(${Math.max(k,.001)})`})})}
+ line($("l0"),t,-1,2.35,{});
+ // pill opens to the whole frame
+ {const a=back(P(t,2.62,.25),1.4),g=io(P(t,3.0,.42));const w=lerp(980*a,2600,g),h=lerp(210*a,3400,g);css($("pill"),{visibility:t>=2.62&&t<3.5?"visible":"hidden",width:w+"px",height:h+"px",marginLeft:-w/2+"px",marginTop:-h/2+"px",borderRadius:lerp(110,0,g)+"px"})}
+ line($("l1"),t,2.74,5.0,{s:.07});$("l1").style.top=lerp(908,300,io(P(t,3.75,.45)))+"px";
+ $("wave").style.transform=`translateY(${(1-out(P(t,3.75,.6)))*800+key(t,[[11,0],[11.5,0]])}px)`;
+ // build
+ const drop=(g,a,h=2.6)=>{const p=P(t,a,.3);g.visible=t>=a;const b=t-a-.3;g.position.y=(g._y??=g.position.y)+(1-inn(p))*h*(p<1?1:0);const q=b>0?Math.exp(-11*b)*Math.sin(b*26)*.09:0;const z=Math.max(out(P(t,a,.16)),.01);g.scale.set((1+q*.5)*z,(1-q)*z,(1+q*.5)*z)};
+ drop(s1,3.62);drop(s2,3.78);drop(s3,3.94);drop(body,4.12);
+ aw.forEach((g,i)=>{const x=P(t,6+i*.035,.3);g.visible=t>=6+i*.035;g.scale.set(1,1,Math.max(back(x,2.4),.01));g.rotation.x=(1-back(x,2.4))*-.9});
+ pop(sign,t,6.06);pop(board,t,7.5);pop(ph,t,10.5);
+ {const p=P(t,9,.2);pin.visible=t>=9;const b=t-9.2;pin.position.y=3.95+(1-inn(p))*5*(p<1?1:0)+(b>0?Math.exp(-6*b)*Math.abs(Math.sin(b*11))*.7:0);const f=t>9.2?.05*Math.sin((t-9.2)*3)*P(t,10,1):0;pin.position.y+=f}
+ for(const[g,a]of[[body,6.02],[body,9.2]]){const b=t-a;if(b>0&&b<.6){const q=Math.exp(-10*b)*Math.sin(b*24)*.05;g.scale.set(1+q*.6,1-q,1+q*.6)}}
+ // names
+ let n="Your Shop";if(t>=11.3&&t<13.4)n=NM[Math.min(6,Math.floor((t-11.3)/.25))];if(n!==lastN){sT.draw(n);lastN=n}
+ {const i=(t-11.3)/.25,f=i-Math.floor(i);if(t>=11.3&&t<13.05)sign.scale.set(1,1+Math.exp(-f*9)*.16,1)}
+ const on=t>=11.02;if(on!==lastP){pT.draw(on);lastP=on}
+ // camera
+ const az=key(t,[[3.6,.45],[6,.7],[7.5,.62,.5],[9,.86,.5],[10.5,.72,.5],[11.6,.42,.7],[13.4,.5],[14.4,.785,.7]]),zm=key(t,[[3.6,.92],[5.6,1],[6.2,1.12,.5],[7.0,1.12],[7.6,1.2,.5],[8.5,1.2],[9.1,1.0,.5],[10,1],[10.6,1.16,.5],[11.1,1.16],[11.6,1.42,.6],[13.2,1.5],[13.6,1,.4]]),ty=key(t,[[3.6,1.4],[7,1.6],[7.6,1.3,.5],[9.1,2,.5],[10.6,1.6,.5],[11.1,1.6],[11.6,2.5,.6],[13.2,2.5],[13.6,1.5,.4]]),tx=key(t,[[6.2,0],[7,0],[7.6,-1.0,.5],[8.5,-1],[9.1,.3,.5],[10,.3],[10.6,.9,.5],[11.1,.9],[11.6,-.1,.6],[13.2,-.1],[13.6,0,.4]]);
+ cam.position.set(tx+Math.sin(az)*17,ty+9.4,Math.cos(az)*17);cam.lookAt(tx,ty,0);const sq=1-inn(P(t,13.75,.4));cam.zoom=Math.max(zm*sq,.02);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ const showC=t>=3.6&&t<14.15;$("c").style.visibility=showC?"visible":"hidden";if(showC)r.render(S,cam);
+ // questions fly into place
+ Q.forEach(([a,h],i)=>{const e=$("q"+i),on=t>=a&&t<h+.03;e.style.visibility=on?"visible":"hidden";if(!on)return;const v=new T.Vector3(...off[i]);v.x+=tgt[i].position.x;v.y+=(i==2?3.95:tgt[i].position.y);v.z+=tgt[i].position.z;v.project(cam);const X=(v.x+1)*540,Y=(1-v.y)*960,w=e._w??=e.offsetWidth,p=back(P(t,a,.24),1.8),g=inn(P(t,h-.26,.28));css(e,{left:0,top:0,fontSize:"84px",transform:`translate(${lerp(540,X,g)-w/2}px,${lerp(400,Y,g*g)-79}px) scale(${Math.max(p*lerp(1,.12,g),.001)}) rotate(${g*(i%2?18:-18)}deg)`})});
+ line($("l2"),t,11.45,13.6,{});
+ // everything folds into one link
+ const e0=t>=14.05;$("end").style.visibility=e0?"visible":"hidden";
+ if(e0){const g=io(P(t,14.05,.4));$("end").style.clipPath=`circle(${g*1300}px at 540px 1100px)`;const L=document.querySelector("#end .lg"),T1=document.querySelector("#end .t"),U=document.querySelector("#end .u");const a=back(P(t,14.3,.35),1.6);U.style.transform=`scale(${Math.max(a,.001)})`;const b=out(P(t,14.75,.4));css(L,{opacity:b,transform:`translateY(${(1-b)*50}px)`});const c=out(P(t,14.95,.4));css(T1,{opacity:c,transform:`translateY(${(1-c)*40}px)`})}
+};
+seek(0);window.ok=1;
+</script>
